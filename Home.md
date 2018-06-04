@@ -1,8 +1,6 @@
 # kyc
 For all your KYC validation and authentication requirements 
 
-# Mypoolin - WibmoPay EKYC
-
 ## Test Environment url: https://tempkyc.mypoolin.com/restful/document_verify
 
 ***
