@@ -1,4 +1,5 @@
-For all your KYC validation and authentication requirements 
+For all your KYC validation and authentication requirements. 
+We help you upload and validate the KYC documents for your customers, vendors, sellers, agents or anyone for that matter. 
 
 ## Test Environment url: https://tempkyc.mypoolin.com/restful/document_verify
 
