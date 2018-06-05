@@ -1,51 +1,56 @@
-For all your KYC validation and authentication requirements. 
+This is the documentation for EKYC API. This is for all your KYC validation and authentication requirements. 
 We help you upload and validate the KYC documents for your customers, vendors, sellers, agents or anyone for that matter. 
 
-## Test Environment url: https://tempkyc.mypoolin.com/restful/document_verify
+## Test API url: https://tempkyc.mypoolin.com/restful/document_verify
 
 ***
 
-This is the documentation for EKYC API. 
-
-## Passing the parameters for ekyc
-
+## Passing the parameters
 
 The variables below have to be passed using POST action to the url given above with the following field names.
 
+* merchant_name (your merchant username/key Example: test-name-p2m. You would have received this in your signup email with us under the subject line 'Welcome to WibmoPay!')
+* document_number (Document ID of the user in case of PAN/GST)
+* document_type (Document Type (options mentioned below))
 * checksum (creation process is described below) 
-* merchant_name (your merchant username/key eg-test-name-p2m)
-* document_number (Document number of the user)
-* document_type (Document Type)
 * document_file (Name of the user) - optional
 * document_json - optional
 
 
 **Please note again that these parameters have to be sent in a POST request.**
+If you need to read more about POST requests, please refer to - https://www.w3schools.com/tags/ref_httpmethods.asp
 
-Possible Document Type Values:
+Currently Supported Document Type Values:
 1) GST
 2) PAN
 3) AADHAAR
 
+Future Document Type Values that we will support: 
+4) COI (Certificate of Incorporation)
+5) LLP (Partnership LLP Agreement) 
+6) SOCIETY (Society Resolution Certificate) 
+7) TRUST (Trust Resolution Certificate) 
 
 ## Checksum creation and usage
 
-Checksum is a field used to validate the parameters of the transaction.
-To create the checksum we will require the following fields:
+Checksum is a field used to validate the parameters of the transaction and ensure the request made by you is genuine. This is mandatory and the creation process is described below. 
+
+To create the checksum you will require the following fields:
 
 1. Username (your merchant username)
-2. Document Number (Document number)
+2. Document Number (Document ID)
 3. Secret/API Key (your merchant secret)
 
-We create a verifying string in the following manner:
+(You would have received this in your signup email with us under the subject line 'Welcome to WibmoPay!')
+
+You need create a verifying string in the following manner:
 
 ```
 username|document_number|secret
 ```
 
-Here we are using | (pipe) as a separator. Now we will hash this verifying string with sha512 algorithm
-and pass it in the calls
-
+Here you are using | (pipe) as a separator. Now you will hash this verifying string with sha512 algorithm
+and pass it in the calls. 
 
 Status Code 
 1) Success 
@@ -69,7 +74,7 @@ Also, pseudo code is written below to give you an idea.
 3. Generate hash512  
      return hashlib.sha512(checksum_str).hexdigest().upper()
 
-for further queries please call the developers on : +91-7418423277 / +91-9665910027 
+For further queries please reach out to the developers on backend@mypoolin.com
 
 ## Sample Code for checksum in Python  
 ```py
